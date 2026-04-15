@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}Order {{ order.orderNumber }} - Classic Models{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <h2>Order #{{ order.orderNumber }}</h2>
+    <p><strong>Customer:</strong> {{ order.customerName }}</p>
+    <p><strong>Order Date:</strong> {{ order.orderDate }}</p>
+    <p><strong>Required Date:</strong> {{ order.requiredDate }}</p>
+    <p><strong>Shipped Date:</strong> {{ order.shippedDate or '-' }}</p>
+    <p><strong>Status:</strong> {{ order.status }}</p>
+    {% if order.comments %}
+        <p><strong>Comments:</strong> {{ order.comments }}</p>
+    {% endif %}
+
+    <h3>Line Items</h3>
+    <table>
+        <thead>
+        <tr>
+            <th>Product Code</th>
+            <th>Product Name</th>
+            <th>Qty</th>
+            <th>Price</th>
+            <th>Total</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for item in line_items %}
+            <tr>
+                <td>{{ item.productCode }}</td>
+                <td>{{ item.productName }}</td>
+                <td>{{ item.quantityOrdered }}</td>
+                <td>${{ item.priceEach }}</td>
+                <td>${{ item.lineTotal }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <p class="order-total"><strong>Order Total:</strong> ${{ order_total }}</p>
+</section>
+{% endblock %}

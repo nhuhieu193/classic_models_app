@@ -1,0 +1,137 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f7fb;
+    color: #1f2937;
+}
+
+.container {
+    width: min(1100px, 92%);
+    margin: 0 auto;
+}
+
+.site-header {
+    background: #111827;
+    color: #fff;
+    padding: 1rem 0;
+}
+
+.site-header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.site-header h1 {
+    margin: 0;
+    font-size: 1.25rem;
+}
+
+.site-header a {
+    color: #fff;
+    text-decoration: none;
+}
+
+.site-header nav {
+    display: flex;
+    gap: 1rem;
+}
+
+main {
+    padding: 1.5rem 0 2rem;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.card,
+.panel {
+    background: #fff;
+    border-radius: 10px;
+    padding: 1rem;
+    box-shadow: 0 2px 8px rgba(17, 24, 39, 0.08);
+}
+
+.metric {
+    font-size: 1.5rem;
+    margin: 0.25rem 0 0;
+}
+
+.grid-two {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+@media (min-width: 900px) {
+    .grid-two {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0.75rem;
+}
+
+th,
+td {
+    border-bottom: 1px solid #e5e7eb;
+    padding: 0.5rem;
+    text-align: left;
+    vertical-align: top;
+    font-size: 0.92rem;
+}
+
+.search-form {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.filters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.search-form input {
+    flex: 1;
+    padding: 0.5rem;
+}
+
+.filters-grid input,
+.filters-grid select,
+.filters-grid button {
+    padding: 0.5rem;
+}
+
+.search-form button {
+    padding: 0.5rem 0.8rem;
+    border: none;
+    background: #111827;
+    color: #fff;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.order-total {
+    margin-top: 1rem;
+    font-size: 1rem;
+}
+
+.chart-canvas {
+    margin-top: 1rem;
+    width: 100%;
+    min-height: 260px;
+}

@@ -1,0 +1,160 @@
+{% extends 'base.html' %}
+
+{% block title %}Analytics - Classic Models{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <h2>Thống kê Classicmodels</h2>
+    <p>Dữ liệu cập nhật lúc: {{ generated_at }}</p>
+
+    <form method="get" class="filters-grid">
+        <input name="customer" value="{{ filters.customer }}" placeholder="Khách hàng" />
+        <input name="product" value="{{ filters.product }}" placeholder="Mặt hàng" />
+
+        <select name="status">
+            <option value="">Tất cả trạng thái</option>
+            {% for status in statuses %}
+                <option value="{{ status }}" {% if filters.status == status %}selected{% endif %}>{{ status }}</option>
+            {% endfor %}
+        </select>
+
+        <input type="date" name="start_date" value="{{ filters.start_date }}" />
+        <input type="date" name="end_date" value="{{ filters.end_date }}" />
+
+        <button type="submit">Áp dụng lọc</button>
+    </form>
+</section>
+
+<section class="grid-two">
+    <article class="panel">
+        <h3>Top khách hàng theo doanh thu</h3>
+        <table>
+            <thead>
+            <tr>
+                <th>Khách hàng</th>
+                <th>Số đơn</th>
+                <th>Số lượng</th>
+                <th>Doanh thu</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for row in customer_stats %}
+                <tr>
+                    <td>{{ row.customerName }}</td>
+                    <td>{{ row.totalOrders }}</td>
+                    <td>{{ row.totalUnits }}</td>
+                    <td>${{ row.revenue }}</td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="4">Không có dữ liệu.</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        <canvas id="customerChart" class="chart-canvas"></canvas>
+    </article>
+
+    <article class="panel">
+        <h3>Top mặt hàng theo doanh thu</h3>
+        <table>
+            <thead>
+            <tr>
+                <th>Mặt hàng</th>
+                <th>Số lượng</th>
+                <th>Doanh thu</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for row in product_stats %}
+                <tr>
+                    <td>{{ row.productName }}</td>
+                    <td>{{ row.totalUnits }}</td>
+                    <td>${{ row.revenue }}</td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="3">Không có dữ liệu.</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        <canvas id="productChart" class="chart-canvas"></canvas>
+    </article>
+</section>
+
+<section class="panel">
+    <h3>Pivot doanh thu theo thời gian và trạng thái đơn</h3>
+    <table>
+        <thead>
+        <tr>
+            <th>Tháng</th>
+            <th>Shipped</th>
+            <th>Resolved</th>
+            <th>Cancelled</th>
+            <th>Tổng doanh thu</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for row in time_pivot %}
+            <tr>
+                <td>{{ row.period }}</td>
+                <td>${{ row.shippedRevenue }}</td>
+                <td>${{ row.resolvedRevenue }}</td>
+                <td>${{ row.cancelledRevenue }}</td>
+                <td>${{ row.totalRevenue }}</td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="5">Không có dữ liệu.</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    <canvas id="timeChart" class="chart-canvas"></canvas>
+</section>
+
+<script id="chart-data" type="application/json">{{ chart_data | tojson }}</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const chartData = JSON.parse(document.getElementById('chart-data').textContent);
+
+    const customerCtx = document.getElementById('customerChart');
+    new Chart(customerCtx, {
+        type: 'bar',
+        data: {
+            labels: chartData.customer_labels,
+            datasets: [{
+                label: 'Doanh thu theo khách hàng',
+                data: chartData.customer_revenue
+            }]
+        }
+    });
+
+    const productCtx = document.getElementById('productChart');
+    new Chart(productCtx, {
+        type: 'pie',
+        data: {
+            labels: chartData.product_labels,
+            datasets: [{
+                label: 'Số lượng theo mặt hàng',
+                data: chartData.product_units
+            }]
+        }
+    });
+
+    const timeCtx = document.getElementById('timeChart');
+    new Chart(timeCtx, {
+        type: 'line',
+        data: {
+            labels: chartData.time_labels,
+            datasets: [{
+                label: 'Tổng doanh thu theo tháng',
+                data: chartData.time_total,
+                tension: 0.25,
+                fill: false
+            }]
+        }
+    });
+</script>
+{% endblock %}

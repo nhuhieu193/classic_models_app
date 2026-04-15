@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - Classic Models{% endblock %}
+
+{% block content %}
+<section class="cards">
+    <article class="card">
+        <h2>Customers</h2>
+        <p class="metric">{{ stats.customers.total }}</p>
+    </article>
+    <article class="card">
+        <h2>Orders</h2>
+        <p class="metric">{{ stats.orders.total }}</p>
+    </article>
+    <article class="card">
+        <h2>Products</h2>
+        <p class="metric">{{ stats.products.total }}</p>
+    </article>
+    <article class="card">
+        <h2>Total Payments</h2>
+        <p class="metric">${{ stats.payments.total or 0 }}</p>
+    </article>
+</section>
+
+<section class="grid-two">
+    <article class="panel">
+        <h3>Top 5 Customers by Payments</h3>
+        <table>
+            <thead>
+            <tr>
+                <th>Customer</th>
+                <th>Country</th>
+                <th>Total Paid</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for customer in top_customers %}
+                <tr>
+                    <td>{{ customer.customerName }}</td>
+                    <td>{{ customer.country }}</td>
+                    <td>${{ customer.totalPaid }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </article>
+
+    <article class="panel">
+        <h3>Recent Orders</h3>
+        <table>
+            <thead>
+            <tr>
+                <th>Order #</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Customer</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for order in recent_orders %}
+                <tr>
+                    <td><a href="{{ url_for('order_detail', order_number=order.orderNumber) }}">{{ order.orderNumber }}</a></td>
+                    <td>{{ order.orderDate }}</td>
+                    <td>{{ order.status }}</td>
+                    <td>{{ order.customerName }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </article>
+</section>
+{% endblock %}

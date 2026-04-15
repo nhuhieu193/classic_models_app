@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block title %}Search Orders - Classic Models{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <h2>Tìm kiếm đơn hàng</h2>
+    <form method="get" class="filters-grid">
+        <input name="customer" value="{{ filters.customer }}" placeholder="Khách hàng" />
+        <input name="product" value="{{ filters.product }}" placeholder="Mặt hàng" />
+
+        <select name="status">
+            <option value="">Tất cả trạng thái</option>
+            {% for status in statuses %}
+                <option value="{{ status }}" {% if filters.status == status %}selected{% endif %}>{{ status }}</option>
+            {% endfor %}
+        </select>
+
+        <input type="date" name="start_date" value="{{ filters.start_date }}" />
+        <input type="date" name="end_date" value="{{ filters.end_date }}" />
+
+        <button type="submit">Lọc dữ liệu</button>
+    </form>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Order #</th>
+            <th>Ngày</th>
+            <th>Khách hàng</th>
+            <th>Trạng thái</th>
+            <th>Số mặt hàng</th>
+            <th>Giá trị đơn</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for row in rows %}
+            <tr>
+                <td><a href="{{ url_for('order_detail', order_number=row.orderNumber) }}">{{ row.orderNumber }}</a></td>
+                <td>{{ row.orderDate }}</td>
+                <td>{{ row.customerName }}</td>
+                <td>{{ row.status }}</td>
+                <td>{{ row.itemCount }}</td>
+                <td>${{ row.orderValue }}</td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="6">Không có dữ liệu phù hợp bộ lọc.</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

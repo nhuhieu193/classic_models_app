@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}Customers - Classic Models{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <h2>Customers</h2>
+    <form method="get" class="search-form">
+        <input name="q" value="{{ search }}" placeholder="Search by name, contact, or country" />
+        <button type="submit">Search</button>
+    </form>
+
+    <table>
+        <thead>
+        <tr>
+            <th>#</th>
+            <th>Name</th>
+            <th>Contact</th>
+            <th>Country</th>
+            <th>Credit Limit</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for customer in customers %}
+            <tr>
+                <td>{{ customer.customerNumber }}</td>
+                <td>{{ customer.customerName }}</td>
+                <td>{{ customer.contactFirstName }} {{ customer.contactLastName }}</td>
+                <td>{{ customer.country }}</td>
+                <td>${{ customer.creditLimit }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}
